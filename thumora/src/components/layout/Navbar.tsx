@@ -85,10 +85,10 @@ export function Navbar() {
             </div>
 
             <div className="hidden items-center gap-3 lg:flex">
-              <Button variant="ghost" size="sm">
+              <Button variant="ghost" size="sm" href="/login">
                 Log In
               </Button>
-              <Button variant="primary" size="sm">
+              <Button variant="primary" size="sm" href="/register">
                 Get Started
               </Button>
             </div>
@@ -132,10 +132,10 @@ export function Navbar() {
                 </motion.button>
               ))}
               <div className="mt-4 flex flex-col gap-3 border-t border-white/[0.08] pt-4">
-                <Button variant="ghost" size="md" className="justify-center">
+                <Button variant="ghost" size="md" className="justify-center" href="/login">
                   Log In
                 </Button>
-                <Button variant="primary" size="md" className="justify-center">
+                <Button variant="primary" size="md" className="justify-center" href="/register">
                   Get Started
                 </Button>
               </div>

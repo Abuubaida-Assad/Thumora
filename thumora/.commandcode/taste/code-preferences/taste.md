@@ -7,5 +7,13 @@
 - Prefers consistent spacing using an 8px spacing system (Tailwind's 4px base, multiples of 4). Confidence: 0.7
 - Prefers semantic HTML and accessibility best practices (proper heading hierarchy, aria labels, keyboard navigation). Confidence: 0.8
 - Prefers clean folder structure organized by category — layout/, ui/, sections/, hooks/, data/, pages/, lib/. Confidence: 0.7
-- Prefers no duplicated code — shared primitives extracted into reusable UI components (Button, Badge, Card, etc.). Confidence: 0.8
+- Prefers Framer Motion for all UI animations — page transitions, layout changes (animate width/height), hover effects (whileHover), scroll reveals, AnimatePresence for enter/exit, and spring-based sidebar/drawer animations. Confidence: 0.8
+- Prefers React Hook Form + Zod for form state management and validation (zodResolver), including password-strength indicators and live error messages. Confidence: 0.7
+- Prefers TanStack React Query for server-state management, with configured defaults (staleTime: 5min, retry: 1) and mock service functions that swap to real API calls later without touching UI components. Confidence: 0.7
+- Prefers abstracting all data access behind typed service functions (e.g., `src/services/mockApi.ts`) so UI components never call APIs directly — making backend integration a single-file change. Confidence: 0.8
+- Prefers react-hot-toast for user-facing notifications, with dark-themed toast styling that matches the design system. Confidence: 0.7
+- Prefers glassmorphism UI aesthetic: `backdrop-blur`, semi-transparent dark backgrounds (`bg-[#111827]/60`), subtle white borders (`border-white/[0.08]`), and soft rounded corners (`rounded-2xl`, `rounded-[14px]`). Confidence: 0.7
+- Prefers layout-based routing with React Router: authenticated routes render inside a shared layout (DashboardLayout) via `<Outlet />`, while public routes render standalone — avoiding duplicated chrome across pages. Confidence: 0.7
+- Prefers mock/fake authentication with localStorage persistence and React Context (useAuth hook) so the full UI can be built and tested before integrating a real backend — the auth service is a single-file swap. Confidence: 0.7
 - Prefers `@layer components` over `@utility` in TailwindCSS v4 for custom CSS classes — `@utility` directives may silently fail to produce CSS output. Confidence: 0.7
+- Prefers no duplicated code — shared primitives extracted into reusable UI components (Button, Badge, Card, etc.). Confidence: 0.8
