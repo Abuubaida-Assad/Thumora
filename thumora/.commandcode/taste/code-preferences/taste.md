@@ -1,0 +1,11 @@
+# Code Preferences
+- Prefers planning the full component hierarchy and folder structure before writing any code. Confidence: 0.8
+- Prefers reusable, modular components — every section or distinct UI element should be its own component file; never monolithic single-file pages. Confidence: 0.9
+- Prefers TailwindCSS utility classes exclusively for styling — no inline styles, no separate CSS/SCSS files beyond the global design system. Confidence: 0.9
+- Prefers strict TypeScript — no warnings, no errors, production-ready type safety (verbatimModuleSyntax, noUnusedLocals, noUnusedParameters). Confidence: 0.8
+- Prefers meaningful, original copy in UI components — no lorem ipsum or placeholder text; all marketing/UI copy should be realistic and contextual. Confidence: 0.8
+- Prefers consistent spacing using an 8px spacing system (Tailwind's 4px base, multiples of 4). Confidence: 0.7
+- Prefers semantic HTML and accessibility best practices (proper heading hierarchy, aria labels, keyboard navigation). Confidence: 0.8
+- Prefers clean folder structure organized by category — layout/, ui/, sections/, hooks/, data/, pages/, lib/. Confidence: 0.7
+- Prefers no duplicated code — shared primitives extracted into reusable UI components (Button, Badge, Card, etc.). Confidence: 0.8
+- Prefers `@layer components` over `@utility` in TailwindCSS v4 for custom CSS classes — `@utility` directives may silently fail to produce CSS output. Confidence: 0.7

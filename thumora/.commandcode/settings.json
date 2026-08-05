@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "powershell",
+      "Shell(npm:*)",
+      "Shell(npx tsc -b 2>&1)",
+      "Shell(npx eslint . 2>&1)",
+      "Shell(npx vite build 2>&1)",
+      "Shell(npx vite --host 2>&1)",
+      "Shell(sleep:*)",
+      "Shell(curl -s http://localhost:5173 2 >& 1)",
+      "Shell(npx vite preview --port 4173 2>&1)",
+      "Shell(npx vite --port 5173 2>&1)",
+      "Shell(npx tsc -b 2 >& 1)",
+      "Shell(npx vite build 2 >& 1)",
+      "Shell(findstr:*)",
+      "Shell(node -e \"const p = require('./node_modules/react-countup/package.json'); console.log('react-countup:', p.version)\")",
+      "Shell(node -e \"const p = require('./node_modules/swiper/package.json'); console.log('swiper:', p.version)\")",
+      "Shell(node -e \"const p = require('./node_modules/lucide-react/package.json'); console.log('lucide-react:', p.version)\")",
+      "Shell(node -e \"import('swiper/react').then(m => { console.log('Swiper keys:', Object.keys(m)); console.log('Swiper is:', typeof m.Swiper) }).catch(e => console.error(e))\")",
+      "Shell(node -e \"import('swiper/modules').then(m => { console.log('Modules keys:', Object.keys(m)) }).catch(e => console.error(e))\")",
+      "Shell(node -e \"import('lucide-react').then(m => { 'Check' in m ? console.log('Check exists') : console.log('Check missing'); 'Star' in m ? console.log('Star exists') : console.log('Star missing') }).catch(e => console.error(e))\")",
+      "Shell(node -e \"require('./node_modules/react-countup/package.json')\" -e \"const pkg = require('./node_modules/react-countup/package.json'); console.log('main:', pkg.main); console.log('module:', pkg.module); console.log('type:', pkg.type); console.log('exports:', pkg.exports)\")",
+      "Shell(node -e \"const pkg = require('./node_modules/react-intersection-observer/package.json'); console.log('main:', pkg.main); console.log('module:', pkg.module); console.log('type:', pkg.type); console.log('exports:', JSON.stringify(pkg.exports, null, 2))\")",
+      "Shell(node -e \"import('react-countup').then(m => { const v = m.default || m; console.log('typeof default:', typeof m.default); console.log('typeof v:', typeof v); console.log('typeof module:', typeof m) })\")"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}
