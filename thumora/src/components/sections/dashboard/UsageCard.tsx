@@ -9,8 +9,7 @@ interface UsageCardProps {
 export function UsageCard({ user }: UsageCardProps) {
   if (!user) return null;
 
-  const storagePercent = (user.storageUsed / user.storageLimit) * 100;
-  const creditPercent = (user.creditsRemaining / 2000) * 100;
+  const creditPercent = Math.min((user.credits / 2000) * 100, 100);
 
   return (
     <motion.div
@@ -26,7 +25,7 @@ export function UsageCard({ user }: UsageCardProps) {
             <Zap size={16} className="text-[#60A5FA]" />
             <span className="text-xs text-[#94A3B8]">Credits</span>
           </div>
-          <p className="text-lg font-bold text-white">{user.creditsRemaining.toLocaleString()}</p>
+          <p className="text-lg font-bold text-white">{user.credits.toLocaleString()}</p>
           <div className="mt-2 h-1.5 rounded-full bg-white/[0.06]">
             <motion.div
               className="h-full rounded-full bg-[#2563EB]"
@@ -42,12 +41,12 @@ export function UsageCard({ user }: UsageCardProps) {
             <HardDrive size={16} className="text-[#60A5FA]" />
             <span className="text-xs text-[#94A3B8]">Storage</span>
           </div>
-          <p className="text-lg font-bold text-white">{user.storageUsed} / {user.storageLimit} GB</p>
+          <p className="text-lg font-bold text-white">— / 10 GB</p>
           <div className="mt-2 h-1.5 rounded-full bg-white/[0.06]">
             <motion.div
               className="h-full rounded-full bg-[#10B981]"
               initial={{ width: 0 }}
-              animate={{ width: `${storagePercent}%` }}
+              animate={{ width: "0%" }}
               transition={{ duration: 1, delay: 0.4 }}
             />
           </div>
@@ -58,7 +57,7 @@ export function UsageCard({ user }: UsageCardProps) {
             <Image size={16} className="text-[#60A5FA]" />
             <span className="text-xs text-[#94A3B8]">Today</span>
           </div>
-          <p className="text-lg font-bold text-white">12</p>
+          <p className="text-lg font-bold text-white">0</p>
           <p className="text-xs text-[#94A3B8]">generations today</p>
         </div>
 

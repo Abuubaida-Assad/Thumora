@@ -85,13 +85,13 @@ export default function Profile() {
             <span className="text-sm text-[#94A3B8]">Credits Remaining</span>
             <span className="text-sm font-medium text-white flex items-center gap-1">
               <Zap size={12} className="text-[#60A5FA]" />
-              {user.creditsRemaining.toLocaleString()}
+              {user.credits?.toLocaleString() ?? 0}
             </span>
           </div>
           <div className="flex items-center justify-between">
-            <span className="text-sm text-[#94A3B8]">Storage</span>
-            <span className="text-sm font-medium text-white">
-              {user.storageUsed} / {user.storageLimit} GB
+            <span className="text-sm text-[#94A3B8]">Role</span>
+            <span className="text-sm font-medium text-white capitalize">
+              {user.role}
             </span>
           </div>
           <div className="pt-2">

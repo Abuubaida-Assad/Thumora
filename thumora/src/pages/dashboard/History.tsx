@@ -2,23 +2,19 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { useQuery } from "@tanstack/react-query";
-import { Download, Trash2, RefreshCw, Clock, CheckCircle2, XCircle } from "lucide-react";
-import { mockGetHistory } from "../../services/mockApi";
+import { Download, Trash2, RefreshCw, Clock, CheckCircle2, XCircle, MinusCircle } from "lucide-react";
+import { getHistory } from "../../api/thumbnailApi";
 import { EmptyState } from "../../components/ui/EmptyState";
 import { cn } from "../../lib/cn";
+import type { ThumbnailResponse } from "../../types";
 
 export default function History() {
-  const [sortOrder] = useState<"newest" | "oldest">("newest");
-
   const { data: items = [], isLoading } = useQuery({
     queryKey: ["history"],
-    queryFn: mockGetHistory,
-  });
-
-  const sorted = [...items].sort((a, b) => {
-    return sortOrder === "newest"
-      ? new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
-      : new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime();
+    queryFn: async () => {
+      const res = await getHistory();
+      return res.data;
+    },
   });
 
   if (isLoading) {
@@ -31,13 +27,28 @@ export default function History() {
     );
   }
 
-  if (sorted.length === 0) {
+  if (items.length === 0) {
     return (
       <EmptyState
         icon={Clock}
         title="No history yet"
         description="Your generation history will appear here."
       />
+    );
+  }
+
+  function StatusIcon({ status }: { status: ThumbnailResponse["status"] }) {
+    const icon = status === "completed" ? CheckCircle2
+      : status === "failed" ? XCircle
+        : MinusCircle;
+    const color = status === "completed" ? "bg-[#10B981]/10 text-[#10B981]"
+      : status === "failed" ? "bg-red-500/10 text-red-400"
+        : "bg-yellow-500/10 text-yellow-400";
+    return (
+      <span className={cn("flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium", color)}>
+        {icon({ size: 10 } as React.ComponentProps<typeof CheckCircle2>)}
+        {status}
+      </span>
     );
   }
 
@@ -49,7 +60,7 @@ export default function History() {
       </div>
 
       <div className="space-y-2">
-        {sorted.map((item, i) => (
+        {items.map((item, i) => (
           <motion.div
             key={item.id}
             initial={{ opacity: 0, x: -20 }}
@@ -57,7 +68,7 @@ export default function History() {
             transition={{ duration: 0.3, delay: i * 0.05 }}
             className="flex items-center gap-4 rounded-xl border border-white/[0.06] bg-[#111827]/60 p-4"
           >
-            <div className={`h-14 w-24 shrink-0 rounded-lg bg-gradient-to-br ${item.gradient} flex items-center justify-center`}>
+            <div className={`h-14 w-24 shrink-0 rounded-lg bg-gradient-to-br ${item.gradient || "from-blue-900 via-blue-700 to-cyan-500"} flex items-center justify-center`}>
               <span className="text-sm font-bold text-white/20">{item.prompt.slice(0, 2).toUpperCase()}</span>
             </div>
 
@@ -70,15 +81,7 @@ export default function History() {
                 <span className="text-[10px] text-white/30">
                   {new Date(item.createdAt).toLocaleDateString()} · {new Date(item.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                 </span>
-                <span className={cn(
-                  "flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium",
-                  item.status === "completed"
-                    ? "bg-[#10B981]/10 text-[#10B981]"
-                    : "bg-red-500/10 text-red-400"
-                )}>
-                  {item.status === "completed" ? <CheckCircle2 size={10} /> : <XCircle size={10} />}
-                  {item.status}
-                </span>
+                <StatusIcon status={item.status} />
               </div>
             </div>
 

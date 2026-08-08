@@ -1,5 +1,4 @@
-import { useState, useCallback } from "react";
-import toast from "react-hot-toast";
+import { useState, useEffect, useCallback } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { PromptSection } from "../../components/sections/dashboard/PromptSection";
 import { AISettings } from "../../components/sections/dashboard/AISettings";
@@ -7,37 +6,68 @@ import { ImagePreview } from "../../components/sections/dashboard/ImagePreview";
 import { RecentCreations } from "../../components/sections/dashboard/RecentCreations";
 import { UsageCard } from "../../components/sections/dashboard/UsageCard";
 import { useAuth } from "../../context/AuthContext";
-import { mockGenerateThumbnail, mockGetGallery } from "../../services/mockApi";
-import type { GenerationResult } from "../../types";
+import { getThumbnails } from "../../api/thumbnailApi";
+import { useGenerateThumbnail } from "../../hooks/useGenerateThumbnail";
+import type { GenerationResult, ThumbnailResponse } from "../../types";
+
+function toGenerationResult(t: ThumbnailResponse): GenerationResult {
+  return {
+    id: t.id,
+    prompt: t.prompt,
+    imageUrl: t.generatedImages[0] ?? "",
+    gradient: t.gradient || "from-blue-900 via-blue-700 to-cyan-500",
+    style: t.style,
+    aspectRatio: t.aspectRatio,
+    quality: "HD",
+    createdAt: t.createdAt,
+    status: t.status,
+  };
+}
 
 export default function Generate() {
   const { user } = useAuth();
   const [prompt, setPrompt] = useState("");
-  const [style, setStyle] = useState("modern");
+  const [style, setStyle] = useState("Gaming");
   const [aspectRatio, setAspectRatio] = useState("16:9");
-  const [quality, setQuality] = useState("2K");
+  const [quality, setQuality] = useState("HD");
   const [result, setResult] = useState<GenerationResult | null>(null);
-  const [isGenerating, setIsGenerating] = useState(false);
+
+  const { isGenerating, result: genResult, generate } = useGenerateThumbnail();
+
+  useEffect(() => {
+    if (genResult) {
+      setResult({
+        id: genResult.id,
+        prompt,
+        imageUrl: genResult.imageUrl,
+        gradient: "from-blue-900 via-blue-700 to-cyan-500",
+        style,
+        aspectRatio,
+        quality: "HD",
+        createdAt: new Date().toISOString(),
+        status: "completed",
+      });
+    }
+  }, [genResult]); // Only sync when genResult changes
 
   const { data: recentItems = [] } = useQuery({
     queryKey: ["gallery"],
-    queryFn: mockGetGallery,
+    queryFn: async () => {
+      const res = await getThumbnails({ limit: "4" });
+      return res.data.map(toGenerationResult);
+    },
   });
 
   const handleGenerate = useCallback(async () => {
-    if (!prompt.trim()) return;
-    setIsGenerating(true);
+    if (!prompt.trim() || isGenerating) return;
     setResult(null);
-    try {
-      const res = await mockGenerateThumbnail(prompt, { style, aspectRatio, quality });
-      setResult(res);
-      toast.success("Thumbnail generated successfully!");
-    } catch {
-      toast.error("Generation failed. Please try again.");
-    } finally {
-      setIsGenerating(false);
-    }
-  }, [prompt, style, aspectRatio, quality]);
+
+    await generate({
+      prompt: prompt.trim(),
+      style,
+      aspectRatio,
+    });
+  }, [prompt, style, aspectRatio, isGenerating, generate]);
 
   return (
     <div className="space-y-6">

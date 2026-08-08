@@ -39,7 +39,7 @@ export function TopNavbar({ onMenuClick }: TopNavbarProps) {
         <div className="hidden md:flex items-center gap-1.5 rounded-full bg-[#111827]/60 border border-white/[0.06] px-3 py-1.5">
           <Zap size={14} className="text-[#60A5FA]" />
           <span className="text-xs font-medium text-white">
-            {user?.creditsRemaining?.toLocaleString() || 0} Credits
+            {user?.credits?.toLocaleString() ?? 0} Credits
           </span>
         </div>
 

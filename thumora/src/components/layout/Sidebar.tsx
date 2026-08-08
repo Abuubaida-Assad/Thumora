@@ -111,22 +111,12 @@ export function Sidebar({ collapsed, onToggle }: SidebarProps) {
               <Avatar initials={user.avatar} size="sm" />
               <div className="flex-1 min-w-0">
                 <p className="truncate text-sm font-medium text-white">{user.name}</p>
-                <div className="flex items-center gap-1 mt-0.5">
-                  <div className="h-1.5 flex-1 rounded-full bg-white/[0.08]">
-                    <div
-                      className="h-full rounded-full bg-[#2563EB]"
-                      style={{ width: `${(user.storageUsed / user.storageLimit) * 100}%` }}
-                    />
-                  </div>
-                  <span className="text-[10px] text-white/30">
-                    {user.storageUsed}/{user.storageLimit}GB
-                  </span>
-                </div>
+                <p className="text-[10px] text-white/30 capitalize">{user.plan}</p>
               </div>
             </div>
             <div className="mt-2 flex items-center gap-1.5 text-xs text-[#60A5FA]">
               <Zap size={12} />
-              <span>{user.creditsRemaining.toLocaleString()} credits</span>
+              <span>{user.credits?.toLocaleString() ?? 0} credits</span>
             </div>
           </div>
         )}

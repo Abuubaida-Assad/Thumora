@@ -3,23 +3,40 @@ import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 import { useQuery } from "@tanstack/react-query";
 import { Search, SlidersHorizontal, ArrowUpDown, ImageIcon } from "lucide-react";
-import { mockGetGallery } from "../../services/mockApi";
+import { getThumbnails } from "../../api/thumbnailApi";
 import { ThumbnailCard } from "../../components/ui/ThumbnailCard";
 import { Modal } from "../../components/ui/Modal";
 import { EmptyState } from "../../components/ui/EmptyState";
-import type { GenerationResult } from "../../types";
+import type { ThumbnailResponse } from "../../types";
+
+function toGenerationResult(t: ThumbnailResponse) {
+  return {
+    id: t.id,
+    prompt: t.prompt,
+    imageUrl: t.generatedImages[0] ?? "",
+    gradient: t.gradient || "from-blue-900 via-blue-700 to-cyan-500",
+    style: t.style,
+    aspectRatio: t.aspectRatio,
+    quality: "HD",
+    createdAt: t.createdAt,
+    status: t.status,
+  };
+}
 
 export default function Gallery() {
   const [search, setSearch] = useState("");
-  const [selectedItem, setSelectedItem] = useState<GenerationResult | null>(null);
+  const [selectedItem, setSelectedItem] = useState<ReturnType<typeof toGenerationResult> | null>(null);
 
   const { data: items = [], isLoading } = useQuery({
     queryKey: ["gallery"],
-    queryFn: mockGetGallery,
+    queryFn: async () => {
+      const res = await getThumbnails();
+      return res.data.map(toGenerationResult);
+    },
   });
 
   const filtered = items.filter((item) =>
-    item.prompt.toLowerCase().includes(search.toLowerCase())
+    item.prompt.toLowerCase().includes(search.toLowerCase()),
   );
 
   if (isLoading) {

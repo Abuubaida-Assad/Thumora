@@ -64,8 +64,8 @@ export default function Register() {
       await registerUser(data.name, data.email, data.password);
       toast.success("Welcome to Thumora!");
       navigate("/dashboard/generate");
-    } catch {
-      toast.error("Something went wrong. Try again.");
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Something went wrong. Try again.");
     } finally {
       setIsLoading(false);
     }
